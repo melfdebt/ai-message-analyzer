@@ -1,0 +1,9 @@
+aiogram==3.22.0
+sqlalchemy[asyncio]
+aiosqlite
+apscheduler
+pydantic
+pydantic-settings
+openai
+python-dotenv
+dateparser
