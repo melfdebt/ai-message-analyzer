@@ -5,7 +5,6 @@ from app.services.task_service import (
     get_or_create_user,
     create_task,
 )
-from app.services.reminder_service import create_reminders
 
 async def process_message(
     telegram_id: int,
@@ -64,9 +63,6 @@ async def process_message(
         )
 
         saved_tasks.append(task)
-
-        if deadline is not None:
-            await create_reminders(task.id)
 
     return {
         "summary": analysis.message_summary,
