@@ -2,18 +2,16 @@
 from aiogram import Router
 from aiogram.filters import Command
 from aiogram.types import Message
+from datetime import datetime
 
 from app.services.message_service import process_message
 from app.services.task_service import (
-    get_user_tasks,
-    create_task,
-)
-from app.services.date_parser import parse_deadline
-from app.services.task_service import (
+    get_or_create_user,
     get_user_tasks,
     create_task,
     complete_task,
 )
+from app.services.date_parser import parse_deadline
 
 router = Router()
 
@@ -110,6 +108,8 @@ async def add_handler(message: Message):
             "Эта дата уже прошла. Укажи будущий дедлайн."
         )
         return
+
+    await get_or_create_user(message.from_user.id)
 
     await create_task(
         user_id=message.from_user.id,
@@ -210,9 +210,6 @@ async def handle_message(message: Message):
         response.append("\nНовых задач не найдено.")
 
     await message.answer("\n".join(response))
-
-# Импортируем datetime для проверки дедлайна.
-from datetime import datetime
 
 
 
